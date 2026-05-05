@@ -1,0 +1,5 @@
+# requirements.txt — AI Content Generator Pro
+# Install all at once: pip install -r requirements.txt
+
+# Streamlit — turns app.py into a web app
+streamlit>=1.32.0
