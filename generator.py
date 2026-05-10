@@ -525,3 +525,78 @@ def format_output_for_file(topic, tone, length, niche, results):
 
     lines.append(sep)
     return "\n".join(lines)
+
+
+# ─────────────────────────────────────────────────────────────
+# VIRAL HOOK GENERATOR
+# ─────────────────────────────────────────────────────────────
+
+VIRAL_HOOKS = {
+    "curiosity": [
+        "Nobody talks about this side of {T} — but it changes everything.",
+        "The {T} secret that took me 3 years to figure out (it's simpler than you think).",
+        "Why 90% of people get {T} completely wrong — and how to be in the 10%.",
+        "I stumbled on a {T} insight that made me rethink everything. Here it is.",
+        "The uncomfortable truth about {T} that most people avoid.",
+    ],
+    "contrarian": [
+        "Hot take: {T} is overrated. Here's what actually moves the needle.",
+        "Stop doing {T} the traditional way. It's holding you back.",
+        "Everyone says {T} is the answer. I disagree — and here's why.",
+        "The {T} advice you're getting is outdated. This is what works now.",
+        "Unpopular opinion: most {T} 'best practices' are just noise.",
+    ],
+    "story": [
+        "I failed at {T} for 6 months straight. Then one shift changed everything.",
+        "The day I almost quit {T} — and why I'm so glad I didn't.",
+        "I had zero background in {T}. 12 months later, here's where I am.",
+        "My first attempt at {T} was a disaster. My second attempt changed my career.",
+        "What nobody told me before I started {T} — and what I'd tell myself now.",
+    ],
+    "value": [
+        "5 {T} principles that took me years to learn (save this):",
+        "The {T} framework I use every single day — simple, fast, effective:",
+        "If I had to start {T} from scratch, this is exactly what I'd do:",
+        "3 {T} moves that 10x'd my results. No fluff, just what actually worked:",
+        "The {T} checklist I wish someone gave me on day one:",
+    ],
+    "pattern_interrupt": [
+        "Forget everything you've been told about {T}. Start here instead.",
+        "This is not your typical {T} post. Read it anyway.",
+        "Warning: this {T} perspective might actually change how you work.",
+        "You've seen {T} content before. You haven't seen it from this angle.",
+        "This is the {T} conversation people are scared to have publicly.",
+    ],
+}
+
+HOOK_CATEGORIES = list(VIRAL_HOOKS.keys())
+
+
+def generate_viral_hooks(topic, count=5):
+    """
+    Generate 'count' viral hooks across different hook categories.
+    Returns list of dicts: {category, hook, score}
+    """
+    T = topic.title()
+    results = []
+    cats = HOOK_CATEGORIES.copy()
+    random.shuffle(cats)
+
+    for i in range(count):
+        cat = cats[i % len(cats)]
+        pool = VIRAL_HOOKS[cat].copy()
+        hook = random.choice(pool).replace("{T}", T)
+        score = random.randint(72, 97)  # simulated engagement score
+        results.append({"category": cat.replace("_", " ").title(), "hook": hook, "score": score})
+
+    return results
+
+
+def engagement_score(content_type, tone, length):
+    """Return a simulated engagement score (65–98) based on content settings."""
+    base = {"instagram": 82, "youtube": 78, "linkedin": 75, "viral": 90}
+    tone_bonus = {"Motivational": 8, "Funny": 6, "Storytelling": 5, "Casual": 3, "Professional": 1}
+    len_bonus = {"Short": 4, "Medium": 2, "Long": 0}
+    score = base.get(content_type, 75) + tone_bonus.get(tone, 0) + len_bonus.get(length, 0)
+    return min(score + random.randint(-3, 3), 98)
+
