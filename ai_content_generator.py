@@ -279,7 +279,6 @@ def main():
         elif choice == "2":
             print("\n[YouTube Title Generator selected!]")
             topic = input("Enter a topic (e.g. Python, cooking, gaming): ").strip()
-
             # Make sure the user didn't enter an empty topic
             if not topic:
                 print("[!] Topic cannot be empty! Please try again.")
